@@ -26,23 +26,24 @@ SECRET_NUMBER=$(( $RANDOM % 1000 + 1 ))
 
 while [[ $GUESS != $SECRET_NUMBER ]]
 do
-	if [[ $GUESS > $SECRET_NUMBER ]]
-	then
-	echo "It's higher than that, guess again:"
-	read GUESS
-	fi
-
-	if [[ $GUESS < $SECRET_NUMBER ]]
-        then
-        echo "It's lower than that, guess again:"
-        read GUESS
-        fi
-
+echo " $GUESS : $SECRET_NUMBER "
 	if [[ $GUESS =~ ^[0-9]+$ ]]
 	then
+		if [[ $GUESS < $SECRET_NUMBER ]]
+		then
+		echo "It's higher than that, guess again:"
+		fi
+
+		if [[ $GUESS > $SECRET_NUMBER ]]
+	        then
+	        echo "It's lower than that, guess again:"
+	        fi
+
+	else
 	echo "That is not an integer, guess again:"
 	fi
+
+	read GUESS
 done
 
-echo " $GUESS : $RANDOM_NUMBER "
 echo "You guessed it in <number_of_guesses> tries. The secret number was <secret_number>. Nice job!"
