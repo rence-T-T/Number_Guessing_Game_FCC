@@ -22,7 +22,8 @@ done
 echo "Guess the secret number between 1 and 1000:"
 read GUESS
 
-#Variables
+
+
 NUMBER_OF_GUESSES=1
 
 SECRET_NUMBER=$(( $RANDOM % 1000 + 1 ))
@@ -53,3 +54,14 @@ read GUESS
 done
 
 echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
+
+
+
+#Queries
+(( GAMES_PLAYED++ ))
+UPDATE_GAMES_PLAYED=$($PSQL "update users set games_played = $GAMES_PLAYED where username = '$USERNAME'")
+
+if [[ $NUMBER_OF_GUESSES < $BEST_GAME ]]
+then
+	UPDATE_BEST_GAME=$($PSQL "update users set best_game = $NUMBER_OF_GUESSES where username = '$USERNAME'")
+fi
