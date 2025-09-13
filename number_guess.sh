@@ -22,6 +22,9 @@ done
 echo "Guess the secret number between 1 and 1000:"
 read GUESS
 
+#Variables
+NUMBER_OF_GUESSES = 0
+
 SECRET_NUMBER=$(( $RANDOM % 1000 + 1 ))
 
 while [[ $GUESS != $SECRET_NUMBER ]]
@@ -44,6 +47,8 @@ echo " $GUESS : $SECRET_NUMBER "
 	fi
 
 	read GUESS
+
+	NUMBER_OF_GUESSES = $NUMBER_OF_GUESSES + 1
 done
 
-echo "You guessed it in <number_of_guesses> tries. The secret number was <secret_number>. Nice job!"
+echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
