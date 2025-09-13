@@ -23,12 +23,14 @@ echo "Guess the secret number between 1 and 1000:"
 read GUESS
 
 #Variables
-NUMBER_OF_GUESSES = 0
+NUMBER_OF_GUESSES=1
 
 SECRET_NUMBER=$(( $RANDOM % 1000 + 1 ))
 
 while [[ $GUESS != $SECRET_NUMBER ]]
 do
+(( NUMBER_OF_GUESSES++ ))
+
 echo " $GUESS : $SECRET_NUMBER "
 	if [[ $GUESS =~ ^[0-9]+$ ]]
 	then
@@ -46,9 +48,8 @@ echo " $GUESS : $SECRET_NUMBER "
 	echo "That is not an integer, guess again:"
 	fi
 
-	read GUESS
+read GUESS
 
-	NUMBER_OF_GUESSES = $NUMBER_OF_GUESSES + 1
 done
 
 echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!"
