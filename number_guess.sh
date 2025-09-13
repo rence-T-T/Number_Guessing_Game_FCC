@@ -7,7 +7,7 @@ read USERNAME_INPUT
 
 USER_INFORMATION=$($PSQL "select username, games_played, best_game from users where username = '$USERNAME_INPUT'")
 
-echo $USER_INFORMATION | while IFS="|" read USERNAME GAMES_PLAYED BEST_GAME
+echo "$USER_INFORMATION" | while IFS="|" read USERNAME GAMES_PLAYED BEST_GAME
 do
 if [[ -z $USERNAME  ]]
 then
@@ -58,13 +58,16 @@ echo "You guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_
 
 
 #Update Queries
-echo $USER_INFORMATION | while IFS="|" read USERNAME GAMES_PLAYED BEST_GAME
+USER_INFORMATION=$($PSQL "select username, games_played, best_game from users where username = '$USERNAME_INPUT'") #update the values after insertion
+echo "$USER_INFORMATION" | while IFS="|" read USERNAME GAMES_PLAYED BEST_GAME
 do
 (( GAMES_PLAYED++ ))
 UPDATE_GAMES_PLAYED=$($PSQL "update users set games_played = $GAMES_PLAYED where username = '$USERNAME'")
 
-if [[ $NUMBER_OF_GUESSES < $BEST_GAME ]]
+
+if [[ $NUMBER_OF_GUESSES < $BEST_GAME || $BEST_GAME == 0 ]]
 then
 	UPDATE_BEST_GAME=$($PSQL "update users set best_game = $NUMBER_OF_GUESSES where username = '$USERNAME'")
 fi
+
 done
