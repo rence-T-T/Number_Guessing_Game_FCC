@@ -32,7 +32,8 @@ while [[ $GUESS != $SECRET_NUMBER ]]
 do
 (( NUMBER_OF_GUESSES++ ))
 
-echo " $GUESS : $SECRET_NUMBER "
+#echo " $GUESS : $SECRET_NUMBER "
+
 	if [[ $GUESS =~ ^[0-9]+$ ]]
 	then
 		if [[ $GUESS < $SECRET_NUMBER ]]
